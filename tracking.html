@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tracking Pengiriman - SITTA UT</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js"></script>
+  <script src="js/script.js" defer></script>
+
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #0066cc;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    header img {
+      height: 45px;
+    }
+
+    header h1 {
+      flex: 1;
+      text-align: center;
+      font-size: 1.5rem;
+    }
+
+    .back-btn {
+      background: white;
+      color: #0066cc;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .back-btn:hover {
+      background: #e6f0ff;
+    }
+
+    main {
+      text-align: center;
+      padding: 30px;
+    }
+
+    #trackingForm {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      padding: 25px;
+      display: inline-block;
+      margin-bottom: 30px;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 250px;
+      margin-right: 10px;
+    }
+
+    button {
+      background: #0066cc;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #004d99;
+    }
+
+    #hasilTracking {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      padding: 25px;
+      width: 80%;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .progress-bar {
+      width: 100%;
+      background: #eee;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 10px 0 20px;
+    }
+
+    .progress-fill {
+      color: white;
+      text-align: center;
+      padding: 5px 0;
+      transition: width 0.3s ease;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <button class="back-btn" onclick="window.location.href='dashboard.html'">⬅️ Kembali</button>
+    <h1>Tracking Pengiriman</h1>
+    <img src="img/logo_ut.png" alt="Logo UT">
+  </header>
+
+  <main>
+    <h2>🚚 Lacak Pengiriman Bahan Ajar</h2>
+
+    <form id="trackingForm">
+      <input type="text" id="inputDO" placeholder="Masukkan Nomor DO" required>
+      <button type="button" id="btnCariDO">Cari</button>
+    </form>
+
+    <div id="hasilTracking">
+      <p>Masukkan nomor Delivery Order di atas untuk melacak status pengiriman bahan ajar Anda.</p>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const btnCari = document.getElementById("btnCariDO");
+      const hasil = document.getElementById("hasilTracking");
+
+      btnCari.addEventListener("click", function() {
+        const nomor = document.getElementById("inputDO").value.trim();
+        const data = dataTracking[nomor];
+        hasil.innerHTML = "";
+
+        if (!data) {
+          hasil.innerHTML = "<p style='color:red;'>❌ Nomor DO tidak ditemukan.</p>";
+          return;
+        }
+
+        // Tentukan warna dan lebar progress bar berdasarkan status
+        let warna = "gray", lebar = "25%";
+        if (data.status.includes("Dalam")) { warna = "orange"; lebar = "50%"; }
+        else if (data.status.includes("Dikirim")) { warna = "#0066cc"; lebar = "75%"; }
+        else if (data.status.includes("Selesai")) { warna = "green"; lebar = "100%"; }
+
+        hasil.innerHTML = `
+          <h3>Nama Mahasiswa: ${data.nama}</h3>
+          <p><b>Nomor DO:</b> ${data.nomorDO}</p>
+          <p><b>Status Pengiriman:</b> ${data.status}</p>
+
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:${lebar}; background:${warna};">${data.status}</div>
+          </div>
+
+          <p><b>Ekspedisi:</b> ${data.ekspedisi}</p>
+          <p><b>Tanggal Kirim:</b> ${data.tanggalKirim}</p>
+          <p><b>Jenis Paket:</b> ${data.paket}</p>
+          <p><b>Total Pembayaran:</b> ${data.total}</p>
+
+          <h4>📦 Riwayat Perjalanan:</h4>
+          <ul>
+            ${data.perjalanan.map(p => `<li>${p.waktu} - ${p.keterangan}</li>`).join('')}
+          </ul>
+        `;
+      });
+    });
+  </script>
+</body>
+</html>

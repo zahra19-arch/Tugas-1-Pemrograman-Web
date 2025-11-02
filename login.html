@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - SITTA UT</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js"></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <img src="img/logo_ut.png" alt="Logo Universitas Terbuka" class="logo-ut">
+    <h2>Selamat Datang di SITTA UT</h2>
+
+    <form id="loginForm">
+      <label>Email:</label>
+      <input type="email" id="email" required>
+      <label>Password:</label>
+      <input type="password" id="password" required>
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="extra-links">
+      <button id="btnLupa">Lupa Password</button>
+      <button id="btnDaftar">Daftar</button>
+    </div>
+  </div>
+
+  <!-- Modal Lupa Password -->
+  <div id="modalLupa" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>Lupa Password</h3>
+      <p>Silakan hubungi admin SITTA untuk reset password.</p>
+    </div>
+  </div>
+
+  <!-- Modal Daftar -->
+  <div id="modalDaftar" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>Form Pendaftaran</h3>
+      <form id="formDaftar">
+        <label>Nama:</label>
+        <input type="text" id="namaDaftar" required>
+        <label>Email:</label>
+        <input type="email" id="emailDaftar" required>
+        <label>Password:</label>
+        <input type="password" id="passwordDaftar" required>
+        <button type="submit">Daftar</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+  document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault(); // mencegah reload halaman
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    // contoh login sederhana (bisa diganti dengan validasi sebenarnya)
+    const emailBenar = "user@example.com";
+    const passwordBenar = "12345";
+
+    if (email === emailBenar && password === passwordBenar) {
+      alert("Login berhasil!");
+    } else {
+      alert("Email/password yang anda masukkan salah");
+    }
+  });
+</script>
+
+</body>
+</html>

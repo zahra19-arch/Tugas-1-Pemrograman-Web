@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard SITTA UT</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js"></script>
+  <script src="js/script.js" defer></script>
+
+  <style>
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0066cc;
+      color: white;
+      padding: 10px 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .logout-btn {
+      background: white;
+      color: #0066cc;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .logout-btn:hover {
+      background: #e6f0ff;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <img src="img/logo_ut.png" alt="Logo UT" class="logo-header" style="height:45px;">
+    <h1>SITTA UT Dashboard</h1>
+    <button class="logout-btn" id="btnLogout">🔒 Logout</button>
+  </header>
+
+  <!-- DASHBOARD UTAMA -->
+  <div class="dashboard-container">
+    <p id="greeting"></p>
+    <p id="userInfo"></p>
+
+    <div class="menu-container">
+      <button onclick="window.location.href='stok.html'">📚 Informasi Bahan Ajar</button>
+      <button onclick="window.location.href='tracking.html'">🚚 Tracking Pengiriman</button>
+
+      <div class="laporan-group">
+        <button class="main-laporan">📊 Laporan</button>
+        <div class="sub-laporan">
+          <button onclick="window.location.href='laporan_progress.html'">🔹 Monitoring Progress DO</button>
+          <button onclick="window.location.href='laporan_rekap.html'">🔹 Rekap Bahan Ajar</button>
+        </div>
+      </div>
+
+      <button onclick="window.location.href='transaksi.html'">🧾 Histori Transaksi</button>
+    </div>
+  </div>
+</body>
+</html>

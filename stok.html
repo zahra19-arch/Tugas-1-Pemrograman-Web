@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informasi Stok Bahan Ajar - SITTA UT</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js"></script>
+  <script src="js/script.js" defer></script>
+
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #0066cc;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    header img {
+      height: 45px;
+    }
+
+    header h1 {
+      flex: 1;
+      text-align: center;
+      font-size: 1.5rem;
+    }
+
+    .back-btn {
+      background: white;
+      color: #0066cc;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .back-btn:hover {
+      background: #e6f0ff;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-top: 25px;
+    }
+
+    .bahan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .bahan-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .bahan-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+    }
+
+    .bahan-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .bahan-info {
+      padding: 15px;
+    }
+
+    .bahan-info h3 {
+      font-size: 1.1em;
+      color: #333;
+      margin: 0 0 8px;
+    }
+
+    .bahan-info p {
+      margin: 3px 0;
+      color: #555;
+      font-size: 0.9em;
+    }
+
+    form {
+      text-align: center;
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 30px auto;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+
+    form input, form select, form button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    form button {
+      background: #0066cc;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    form button:hover {
+      background: #004d99;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <button class="back-btn" onclick="window.location.href='dashboard.html'">⬅️ Kembali</button>
+    <h1>Informasi Stok Bahan Ajar</h1>
+    <img src="img/logo_ut.png" alt="Logo UT">
+  </header>
+
+  <main>
+    <h2>📚 Daftar Stok Bahan Ajar</h2>
+
+    <div class="bahan-grid" id="bahanGrid">
+      <!-- Kartu dinamis diisi oleh script -->
+    </div>
+
+    <h3 style="text-align:center;">➕ Tambah Data Stok Baru</h3>
+    <form id="formTambah">
+      <input type="text" id="kodeBarang" placeholder="Kode Barang" required>
+      <input type="text" id="namaBarang" placeholder="Nama Barang" required>
+      <input type="text" id="jenisBarang" placeholder="Jenis Barang (BMP/Digital)" required>
+      <input type="text" id="edisi" placeholder="Edisi" required>
+      <input type="number" id="stok" placeholder="Jumlah Stok" required>
+      <input type="text" id="lokasi" placeholder="Kode Lokasi" required>
+
+      <label for="coverSelect">Pilih Cover Buku:</label>
+      <select id="coverSelect" required>
+        <option value="">-- Pilih Gambar --</option>
+        <option value="img/pengantar_komunikasi.jpg">Pengantar Ilmu Komunikasi</option>
+        <option value="img/manajemen_keuangan.jpg">Manajemen Keuangan</option>
+        <option value="img/kepemimpinan.jpg">Kepemimpinan</option>
+        <option value="img/mikrobiologi.jpg">Mikrobiologi Dasar</option>
+        <option value="img/paud_perkembangan.jpeg">Perkembangan Anak Usia Dini</option>
+      </select>
+      <button type="submit">Tambah Stok</button>
+    </form>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const grid = document.getElementById("bahanGrid");
+
+      // tampilkan data awal
+      dataBahanAjar.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "bahan-card";
+        card.innerHTML = `
+          <img src="${item.cover}" alt="${item.namaBarang}">
+          <div class="bahan-info">
+            <h3>${item.namaBarang}</h3>
+            <p><b>Jenis:</b> ${item.jenisBarang}</p>
+            <p><b>Edisi:</b> ${item.edisi}</p>
+            <p><b>Stok:</b> ${item.stok}</p>
+            <p><b>Lokasi:</b> ${item.kodeLokasi}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // tambah data baru
+      const form = document.getElementById("formTambah");
+      form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        const kode = document.getElementById("kodeBarang").value.trim();
+        const nama = document.getElementById("namaBarang").value.trim();
+        const jenis = document.getElementById("jenisBarang").value.trim();
+        const edisi = document.getElementById("edisi").value.trim();
+        const stok = document.getElementById("stok").value.trim();
+        const lokasi = document.getElementById("lokasi").value.trim();
+        const cover = document.getElementById("coverSelect").value;
+
+        if (!kode || !nama || !jenis || !edisi || !stok || !lokasi || !cover) {
+          alert("Semua kolom wajib diisi!");
+          return;
+        }
+
+        const card = document.createElement("div");
+        card.className = "bahan-card";
+        card.innerHTML = `
+          <img src="${cover}" alt="${nama}">
+          <div class="bahan-info">
+            <h3>${nama}</h3>
+            <p><b>Jenis:</b> ${jenis}</p>
+            <p><b>Edisi:</b> ${edisi}</p>
+            <p><b>Stok:</b> ${stok}</p>
+            <p><b>Lokasi:</b> ${lokasi}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+
+        alert("✅ Data stok baru berhasil ditambahkan!");
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>
